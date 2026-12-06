@@ -1,15 +1,20 @@
-﻿using System;
+﻿
+using System;
 using System.Xml.Serialization;
 
 namespace lab5
 {
     [XmlInclude(typeof(Vegetable))]
     [XmlInclude(typeof(OtherIngredient))]
-    public abstract class Ingredient
+    public abstract class Ingredient: BusinessObject, IEditable
     {
-        protected Ingredient() { }
+        protected Ingredient() {
+            AddRule(new RequiredStringRule(nameof(Name), "Название ингредиента обязательно."));
+            AddRule(new NonNegativeDoubleRule(nameof(Weight), "Вес не может быть отрицательным."));
+            AddRule(new NonNegativeDoubleRule(nameof(CaloriesPer100g), "Калорийность на 100г не может быть отрицательной."));
+        }
 
-        protected Ingredient(string name, double weight, double caloriesPer100g)
+        protected Ingredient(string name, double weight, double caloriesPer100g): this() 
         {
             Name = name;
             Weight = weight;
