@@ -18,38 +18,8 @@ namespace lab5
 
         public IngredientCategory Category { get; set; }
 
-        public override void Edit()
-        {
-            Console.Write("Новое название (Enter без изменений): ");
-            string? name = Console.ReadLine();
-            if (!string.IsNullOrWhiteSpace(name))
-            {
-                Name = name.Trim();
-            }
-
-            Console.WriteLine("Выберите новую категорию (Enter без изменений):");
-            ShowCategoryMenu();
-            string? input = Console.ReadLine();
-            if (!string.IsNullOrWhiteSpace(input) &&
-                int.TryParse(input.Trim(), out int num) &&
-                num >= 1 &&
-                num <= Enum.GetValues(typeof(IngredientCategory)).Length)
-            {
-                Category = (IngredientCategory)(num - 1);
-            }
-
-            double? newWeight = InputHelper.ReadOptionalDouble("Новый вес в г (Enter без изменений): ");
-            if (newWeight.HasValue)
-            {
-                Weight = newWeight.Value;
-            }
-
-            double? newKcal = InputHelper.ReadOptionalDouble("Новая калорийность на 100г (Enter без изменений): ");
-            if (newKcal.HasValue)
-            {
-                CaloriesPer100g = newKcal.Value;
-            }
-        }
+        public override void Edit() { }
+        
 
         public static IngredientCategory ReadCategory()
         {

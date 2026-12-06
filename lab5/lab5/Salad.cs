@@ -1,6 +1,4 @@
-﻿using lab5;
-using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using System.Xml.Serialization;
 
@@ -13,17 +11,17 @@ namespace lab5
         Weight = 3
     }
 
-    public class Salad
+    public class Salad : BusinessObject
     {
         public Salad()
         {
+            AddRule(new RequiredStringRule(nameof(Name), "Название салата обязательно."));
             Ingredients = new List<Ingredient>();
         }
 
-        public Salad(string name)
+        public Salad(string name) : this()
         {
             Name = name;
-            Ingredients = new List<Ingredient>();
         }
 
         public string Name { get; set; } = string.Empty;
@@ -51,21 +49,6 @@ namespace lab5
             }
         }
 
-        public void ShowIngredients()
-        {
-            if (Ingredients.Count == 0)
-            {
-                Console.WriteLine("Салат пуст.");
-                return;
-            }
-
-            Console.WriteLine($"\nИнгредиенты салата \"{Name}\":");
-            for (int i = 0; i < Ingredients.Count; i++)
-            {
-                Console.WriteLine($"{i + 1}. {Ingredients[i]}");
-            }
-        }
-
         public void SortVegetables(SortParameter parameter)
         {
             List<Vegetable> vegetables = Ingredients.OfType<Vegetable>().ToList();
@@ -89,16 +72,6 @@ namespace lab5
                     Ingredients[i] = queue.Dequeue();
                 }
             }
-        }
-
-        public void SortAllIngredients(SortParameter parameter)
-        {
-            Ingredients = parameter switch
-            {
-                SortParameter.CaloriesPer100g => Ingredients.OrderBy(i => i.CaloriesPer100g).ToList(),
-                SortParameter.Weight => Ingredients.OrderBy(i => i.Weight).ToList(),
-                _ => Ingredients.OrderBy(i => i.TotalCalories).ToList()
-            };
         }
 
         public List<Vegetable> FindVegetablesByCaloriesRange(double minCalories, double maxCalories)
